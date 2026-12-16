@@ -1,0 +1,8 @@
+# Normalize line endings: store text files with LF in the repository.
+* text=auto
+
+# OML notebooks are JSON exports; always use LF so they stay identical across platforms.
+*.dsnb text eol=lf
+
+# Archives are binary; never convert line endings.
+*.zip binary
