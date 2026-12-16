@@ -665,7 +665,7 @@
           "",
           "##### Task 3: Create proxy data frames and explore data",
           "",
-          "You next create proxy data frames that reference tables with non-spatial EV data (EV_ZIPCODE_DEMOGRAPHICS) and spatial data for zip codes and charging stations (CA_ZCTA, PUBLIC_CHARGING_STATIONS ). "
+          "You next create proxy data frames that reference tables with non-spatial EV data (ZIPCODE_EV_DEMOGRAPHICS) and spatial data for zip codes and charging stations (CA_ZIPCODES, PUBLIC_CHARGING_STATIONS). "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -682,7 +682,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<h5 id=\"task-3-create-proxy-data-frames-and-explore-data\">Task 3: Create proxy data frames and explore data</h5>\n<p>You next create proxy data frames that reference tables with non-spatial EV data (EV_ZIPCODE_DEMOGRAPHICS) and spatial data for zip codes and charging stations (CA_ZCTA, PUBLIC_CHARGING_STATIONS ).</p>\n",
+              "message" : "<h5 id=\"task-3-create-proxy-data-frames-and-explore-data\">Task 3: Create proxy data frames and explore data</h5>\n<p>You next create proxy data frames that reference tables with non-spatial EV data (ZIPCODE_EV_DEMOGRAPHICS) and spatial data for zip codes and charging stations (CA_ZIPCODES, PUBLIC_CHARGING_STATIONS).</p>\n",
               "type" : "HTML"
             }
           ],
@@ -701,7 +701,7 @@
         "message" : [
           "%python",
           "",
-          "# create OML proxy data frame referencing EV_ZIPCODE_DEMOGRAPHICS table",
+          "# create OML proxy data frame referencing ZIPCODE_EV_DEMOGRAPHICS table",
           "ev_df = oml.sync(table='ZIPCODE_EV_DEMOGRAPHICS')",
           "",
           "# create SpatialDataFrame referencing CA_ZIPCODES table keeping only zipcode and geometry",

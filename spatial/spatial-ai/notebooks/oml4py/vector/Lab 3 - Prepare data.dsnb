@@ -664,8 +664,8 @@
         "message" : [
           "%md",
           "",
-          "In the results, the Moran's I values are positive. To determine whether the values are significant, the p-value provides the probability that the spatial pattern is random. ",
-          "So the result indicates 99.9% probability of spatial dependence for the variables tested.  Therefore it is reasonable to impute the missing values using the `SpatialImputer()`."
+          "In the results, the Moran's I values are positive. The p-value tells you how likely a Moran's I this large would be if the values were randomly distributed across zip codes (no spatial dependence). ",
+          "Both p-values are 0.001, so a pattern this strong is very unlikely to be random, and the spatial dependence is statistically significant. Therefore it is reasonable to impute the missing values using the `SpatialImputer()`."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -682,7 +682,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<p>In the results, the Moran's I values are positive. To determine whether the values are significant, the p-value provides the probability that the spatial pattern is random.\nSo the result indicates 99.9% probability of spatial dependence for the variables tested.  Therefore it is reasonable to impute the missing values using the <code>SpatialImputer()</code>.</p>\n",
+              "message" : "<p>In the results, the Moran's I values are positive. The p-value tells you how likely a Moran's I this large would be if the values were randomly distributed across zip codes (no spatial dependence).\nBoth p-values are 0.001, so a pattern this strong is very unlikely to be random, and the spatial dependence is statistically significant. Therefore it is reasonable to impute the missing values using the <code>SpatialImputer()</code>.</p>\n",
               "type" : "HTML"
             }
           ],
