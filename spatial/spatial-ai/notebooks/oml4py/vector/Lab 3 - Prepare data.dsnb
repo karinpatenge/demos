@@ -115,9 +115,7 @@
           "import numpy as np",
           "import pandas as pd",
           "import warnings",
-          "warnings.filterwarnings(\"ignore\")",
-          "",
-          " "
+          "warnings.filterwarnings(\"ignore\")"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -158,8 +156,7 @@
           "# Value for \"with_basemap\" parameter (True, False, or a cx provider)",
           "# If cx provider then import contextily as cx ",
           "# and use a provider such as cx.providers.CartoDB.Positron",
-          "bmap = True",
-          " "
+          "bmap = True"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -192,8 +189,7 @@
           "",
           "##### Task 2: Join EV and demographics data to zip code spatial data",
           "",
-          "Since the goal of this workshop is to create a spatial model to predict EV adoption, you need to provide spatial context to your EV/demographics data. ",
-          " "
+          "Since the goal of this workshop is to create a spatial model to predict EV adoption, you need to provide spatial context to your EV/demographics data. "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -236,9 +232,7 @@
           "zipcodes_sdf = SpatialDataFrame.create(DBSpatialDataset(table='CA_ZIPCODES'))",
           "",
           "# create SpatialDataFrame referencing PUBLIC_CHARGING_STATIONS table",
-          "charging_sta_sdf = SpatialDataFrame.create(DBSpatialDataset(table='PUBLIC_CHARGING_STATIONS'))",
-          "",
-          " "
+          "charging_sta_sdf = SpatialDataFrame.create(DBSpatialDataset(table='PUBLIC_CHARGING_STATIONS'))"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -307,9 +301,7 @@
           "%python",
           "",
           "zipcodes_ev_sdf = zipcodes_sdf[['ZIPCODE','geometry']].merge_oml_dataframe(ev_df, left_on='ZIPCODE', right_on='ZIP')",
-          "z.show(zipcodes_ev_sdf.head())",
-          "",
-          " "
+          "z.show(zipcodes_ev_sdf.head())"
         ],
         "selectedVisualization" : "table",
         "visualizationConfig" : null,
@@ -385,8 +377,7 @@
           "ax.set_title('EV_PERC');",
           "zipcodes_ev_sdf.plot(ax=ax, column=zipcodes_ev_sdf[\"EV_PERC\"].values, ",
           "                     cmap=plt.get_cmap(\"jet\"), legend=True, edgecolor='black', ",
-          "                     linewidth=0.1, alpha=0.75, with_basemap=True )",
-          " "
+          "                     linewidth=0.1, alpha=0.75, with_basemap=True )"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -422,8 +413,7 @@
         "message" : [
           "%md",
           "",
-          "##### Task 3: Fill missing values using spatial algorithm",
-          " "
+          "##### Task 3: Fill missing values using spatial algorithm"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -540,8 +530,7 @@
           "_, ax = plt.subplots(1, 1, figsize=(10, 10))",
           "plt.title('Zip code has missing values')",
           "cmap = LinearSegmentedColormap.from_list(\"cmap\", [\"lightblue\",\"red\"])",
-          "sdf.plot(column='HAS_NULL', ax=ax, cmap=cmap, alpha=0.75, legend=True, edgecolor='#000000', linewidth=0.25, with_basemap=bmap)",
-          " "
+          "sdf.plot(column='HAS_NULL', ax=ax, cmap=cmap, alpha=0.75, legend=True, edgecolor='#000000', linewidth=0.25, with_basemap=bmap)"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -577,11 +566,10 @@
         "message" : [
           "%md",
           "",
-          "",
           "\"Imputation\" is the process of filling missing values in a data set, and the associated algorithm is an \"imputer\". This is generally accomplished by using an aggregate value from the non-null values in the dataset. ",
           "Spatial AI provides `SpatialImputer()` which replaces missing values in samples with an aggregate of non-null values in the neighborhood of the sample, instead of a global aggregate. The \"imputed\" values are therefore based on local context. ",
           "",
-          "The use of `SpatialImputer()` assumes that it is reasonable to replace missing values with an aggregate of surrounding values. Therefore you must establish that the variable exhibits \"spatial dependence\", meaning that values at a location have a depedence on neighboring values. This is referred to as positive spatial autocorrelation and is measured by the Moran's I statistic. ",
+          "The use of `SpatialImputer()` assumes that it is reasonable to replace missing values with an aggregate of surrounding values. Therefore you must establish that the variable exhibits \"spatial dependence\", meaning that values at a location have a dependence on neighboring values. This is referred to as positive spatial autocorrelation and is measured by the Moran's I statistic. ",
           "Spatial AI provides `MoranITest()` for this purpose. A positive and significant Moran's I statistic for a variable indicates **spatial dependence** whereby values are influenced by surrounding values. ",
           "",
           "The Moran's I test incorporates **spatial weights**, which defines what is meant by \"neighborhood\" and compiles the neighbors for every observational unit (zip code in this exercise). There are several common spatial weights definitions; ",
@@ -591,12 +579,7 @@
           "",
           "In this exercise you will use KNN based on the 5 nearest neighbors. This is a common starting point and will be used throughout this workshop.",
           "",
-          "Next you generate the Moran's I statistic for the variables with missing values to determine if it is reasonable to fill missing values using `SpatialImputer()`.",
-          "",
-          " ",
-          "",
-          "",
-          " "
+          "Next you generate the Moran's I statistic for the variables with missing values to determine if it is reasonable to fill missing values using `SpatialImputer()`."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -613,7 +596,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<p>&quot;Imputation&quot; is the process of filling missing values in a data set, and the associated algorithm is an &quot;imputer&quot;. This is generally accomplished by using an aggregate value from the non-null values in the dataset.\nSpatial AI provides <code>SpatialImputer()</code> which replaces missing values in samples with an aggregate of non-null values in the neighborhood of the sample, instead of a global aggregate. The &quot;imputed&quot; values are therefore based on local context.</p>\n<p>The use of <code>SpatialImputer()</code> assumes that it is reasonable to replace missing values with an aggregate of surrounding values. Therefore you must establish that the variable exhibits &quot;spatial dependence&quot;, meaning that values at a location have a depedence on neighboring values. This is referred to as positive spatial autocorrelation and is measured by the Moran's I statistic.\nSpatial AI provides <code>MoranITest()</code> for this purpose. A positive and significant Moran's I statistic for a variable indicates <strong>spatial dependence</strong> whereby values are influenced by surrounding values.</p>\n<p>The Moran's I test incorporates <strong>spatial weights</strong>, which defines what is meant by &quot;neighborhood&quot; and compiles the neighbors for every observational unit (zip code in this exercise). There are several common spatial weights definitions;</p>\n<ul>\n<li>&quot;Queen&quot; defines neighbors of an observational unit as the other units that it touches</li>\n<li>&quot;KNN&quot; (K-Nearest Neighbors) defines neighbors of an observational unit as the K nearest units</li>\n<li>There are several others as well</li>\n</ul>\n<p>In this exercise you will use KNN based on the 5 nearest neighbors. This is a common starting point and will be used throughout this workshop.</p>\n<p>Next you generate the Moran's I statistic for the variables with missing values to determine if it is reasonable to fill missing values using <code>SpatialImputer()</code>.</p>\n",
+              "message" : "<p>&quot;Imputation&quot; is the process of filling missing values in a data set, and the associated algorithm is an &quot;imputer&quot;. This is generally accomplished by using an aggregate value from the non-null values in the dataset.\nSpatial AI provides <code>SpatialImputer()</code> which replaces missing values in samples with an aggregate of non-null values in the neighborhood of the sample, instead of a global aggregate. The &quot;imputed&quot; values are therefore based on local context.</p>\n<p>The use of <code>SpatialImputer()</code> assumes that it is reasonable to replace missing values with an aggregate of surrounding values. Therefore you must establish that the variable exhibits &quot;spatial dependence&quot;, meaning that values at a location have a dependence on neighboring values. This is referred to as positive spatial autocorrelation and is measured by the Moran's I statistic.\nSpatial AI provides <code>MoranITest()</code> for this purpose. A positive and significant Moran's I statistic for a variable indicates <strong>spatial dependence</strong> whereby values are influenced by surrounding values.</p>\n<p>The Moran's I test incorporates <strong>spatial weights</strong>, which defines what is meant by &quot;neighborhood&quot; and compiles the neighbors for every observational unit (zip code in this exercise). There are several common spatial weights definitions;</p>\n<ul>\n<li>&quot;Queen&quot; defines neighbors of an observational unit as the other units that it touches</li>\n<li>&quot;KNN&quot; (K-Nearest Neighbors) defines neighbors of an observational unit as the K nearest units</li>\n<li>There are several others as well</li>\n</ul>\n<p>In this exercise you will use KNN based on the 5 nearest neighbors. This is a common starting point and will be used throughout this workshop.</p>\n<p>Next you generate the Moran's I statistic for the variables with missing values to determine if it is reasonable to fill missing values using <code>SpatialImputer()</code>.</p>\n",
               "type" : "HTML"
             }
           ],
@@ -645,8 +628,7 @@
           "",
           "print('\\nMEDIAN_HOME_VALUE')",
           "print('Moran\\'s I:',round(home_value_mi.i,4))",
-          "print('p-value:', home_value_mi.p_value)",
-          " "
+          "print('p-value:', home_value_mi.p_value)"
         ],
         "selectedVisualization" : "raw",
         "visualizationConfig" : null,
@@ -721,8 +703,7 @@
           "",
           "zipcodes_ev_weights = SpatialWeights.create(zipcodes_ev_sdf, weights_def)",
           "imputed = SpatialImputer(spatial_weights_definition=weights_def).fit_transform(zipcodes_ev_sdf[['MEDIAN_HOUSEHOLD_INCOME','MEDIAN_HOME_VALUE']])  ",
-          "imputed_df = pd.DataFrame(imputed, columns=['MEDIAN_HOUSEHOLD_INCOME','MEDIAN_HOME_VALUE'])",
-          " "
+          "imputed_df = pd.DataFrame(imputed, columns=['MEDIAN_HOUSEHOLD_INCOME','MEDIAN_HOME_VALUE'])"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -765,10 +746,7 @@
           "print('Shape:', zipcodes_ev_imputed_sdf.shape)",
           "print('Columns:',zipcodes_ev_imputed_sdf.columns)",
           "gdf = zipcodes_ev_imputed_sdf.as_geodataframe()",
-          "print(len(gdf[gdf.isna().any(axis=1)==True]),'rows with a missing value in any column')",
-          "",
-          "",
-          " "
+          "print(len(gdf[gdf.isna().any(axis=1)==True]),'rows with a missing value in any column')"
         ],
         "selectedVisualization" : "raw",
         "visualizationConfig" : null,
@@ -808,8 +786,7 @@
           "",
           "Next you engineer a new feature based on spatial relationships of observations to charging stations. This is **spatial feature engineering**, a powerful aspect of Spatial AI. ",
           "",
-          "You perform a \"within distance\" analysis and add the result as new features for model training and testing. `oml.push()` is used to temporarily persist results and avoid rerunning of analyses when merging the results.",
-          " "
+          "You perform a \"within distance\" analysis and add the result as new features for model training and testing. `oml.push()` is used to temporarily persist results and avoid rerunning of analyses when merging the results."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -892,7 +869,8 @@
           "",
           "This result has a row for every zip code having at least 1 charging station within 10km. ",
           "Next create a data frame with a row for every zip code by merging with all zip codes and replacing missing values with 0.",
-          " "
+          "",
+          "As in Lab 2, \"10km\" means 10,000 meters in the Web Mercator (EPSG:3857) coordinate system. Because Web Mercator enlarges distances by a factor of 1 / cos(latitude), this corresponds to about 7.4 to 8.4 km on the ground in California."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -909,7 +887,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<p>This result has a row for every zip code having at least 1 charging station within 10km.\nNext create a data frame with a row for every zip code by merging with all zip codes and replacing missing values with 0.</p>\n",
+              "message" : "<p>This result has a row for every zip code having at least 1 charging station within 10km.\nNext create a data frame with a row for every zip code by merging with all zip codes and replacing missing values with 0.</p>\n<p>As in Lab 2, &quot;10km&quot; means 10,000 meters in the Web Mercator (EPSG:3857) coordinate system. Because Web Mercator enlarges distances by a factor of 1 / cos(latitude), this corresponds to about 7.4 to 8.4 km on the ground in California.</p>\n",
               "type" : "HTML"
             }
           ],
@@ -930,14 +908,7 @@
           "",
           "zipcodes_n10k_df = zipcodes_ev_sdf[['ZIPCODE']].as_oml_dataframe().merge(n10k_cached_df, on='ZIPCODE', how='left', suffixes=['','']) ",
           "print(\"shape:\",zipcodes_n10k_df.shape)",
-          "print(\"zip codes with null count:\",len(zipcodes_n10k_df[zipcodes_n10k_df['STA_10K_COUNT'].isnull()==True]))",
-          "",
-          "",
-          "",
-          "",
-          "",
-          "",
-          " "
+          "print(\"zip codes with null count:\",len(zipcodes_n10k_df[zipcodes_n10k_df['STA_10K_COUNT'].isnull()==True]))"
         ],
         "selectedVisualization" : "raw",
         "visualizationConfig" : null,
@@ -1014,8 +985,7 @@
           "",
           "##### Task 5: Save prepared data to ADB",
           "",
-          "Combine the spatial imputer and feature engineering results and save to a table in your ADB. This table will be used with ML models in the next Lab. ",
-          " "
+          "Combine the spatial imputer and feature engineering results and save to a table in your ADB. This table will be used with ML models in the next Lab. "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -1046,7 +1016,7 @@
         "col" : 0,
         "sizeX" : 0,
         "width" : 12,
-        "title" : "Combine spatial imputer and feature engineering resuts ",
+        "title" : "Combine spatial imputer and feature engineering results ",
         "hasTitle" : true,
         "message" : [
           "%python",
@@ -1088,10 +1058,7 @@
         "message" : [
           "%python",
           "",
-          "zipcodes_ev_prepared_sdf.write(DBSpatialDataset('ZIPCODES_EV_PREPARED'), if_exists='replace', create_spatial_metadata=True, create_spatial_index=True) ",
-          "",
-          "",
-          " "
+          "zipcodes_ev_prepared_sdf.write(DBSpatialDataset('ZIPCODES_EV_PREPARED'), if_exists='replace', create_spatial_metadata=False, create_spatial_index=False) "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -1117,6 +1084,64 @@
         "col" : 0,
         "sizeX" : 0,
         "width" : 0,
+        "title" : "Register spatial metadata and create spatial index for ZIPCODES_EV_PREPARED",
+        "hasTitle" : true,
+        "message" : [
+          "%script",
+          "",
+          "-- Register the spatial metadata for ZIPCODES_EV_PREPARED with the meter-based bounds of Web Mercator (EPSG:3857)",
+          "-- and create a spatial index. The geometry column name is looked up in the data dictionary.",
+          "DECLARE",
+          "  v_col VARCHAR2(128);",
+          "BEGIN",
+          "  SELECT column_name INTO v_col",
+          "    FROM user_tab_columns",
+          "   WHERE table_name = 'ZIPCODES_EV_PREPARED' AND data_type = 'SDO_GEOMETRY';",
+          "",
+          "  DELETE FROM user_sdo_geom_metadata WHERE table_name = 'ZIPCODES_EV_PREPARED';",
+          "  INSERT INTO user_sdo_geom_metadata (table_name, column_name, diminfo, srid)",
+          "  VALUES ('ZIPCODES_EV_PREPARED', v_col,",
+          "          SDO_DIM_ARRAY(SDO_DIM_ELEMENT('X', -20037508.34, 20037508.34, 0.05),",
+          "                        SDO_DIM_ELEMENT('Y', -20037508.34, 20037508.34, 0.05)),",
+          "          3857);",
+          "  COMMIT;",
+          "",
+          "  -- drop the index if it exists from an earlier run of this paragraph",
+          "  BEGIN",
+          "    EXECUTE IMMEDIATE 'DROP INDEX ZIPCODES_EV_PREPARED_SIDX';",
+          "  EXCEPTION WHEN OTHERS THEN",
+          "    IF SQLCODE != -1418 THEN RAISE; END IF;",
+          "  END;",
+          "",
+          "  EXECUTE IMMEDIATE 'CREATE INDEX ZIPCODES_EV_PREPARED_SIDX ON ZIPCODES_EV_PREPARED (\"' || v_col || '\") '",
+          "                 || 'INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2';",
+          "END;",
+          "/"
+        ],
+        "selectedVisualization" : "html",
+        "visualizationConfig" : null,
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "interpreter" : "script.low",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [ ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
         "title" : null,
         "hasTitle" : false,
         "message" : [
@@ -1124,8 +1149,7 @@
           "",
           "You have completed data preparation and are ready to create prediction models.",
           "",
-          "##### Please proceed to Lab 4",
-          " "
+          "##### Please proceed to Lab 4"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,

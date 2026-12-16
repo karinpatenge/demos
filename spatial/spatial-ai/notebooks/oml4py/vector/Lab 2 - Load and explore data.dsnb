@@ -24,15 +24,13 @@
           "",
           "# Lab 2 - Load and explore data",
           "",
-          "In this notebook load data from files in OCI Object Storage to tables in ADB-S. You then explore the data to get generally familiar with the contents. ",
+          "In this notebook you load data from files in OCI Object Storage to tables in ADB-S. You then explore the data to get generally familiar with the contents. ",
           "The data include spatial and non-spatial data and are used throughout the remainder of this workshop. ",
-          "",
           "",
           "**Note:** Links in this notebook open inside the notebook, and some websites do not allow that. To open a link, use Ctrl+click (Cmd+click on macOS), or right-click the link and choose *Open Link in New Tab*.",
           "",
           "**Copyright (c) 2024 Oracle Corporation**",
-          "[The Universal Permissive License (UPL), Version 1.0](https://oss.oracle.com/licenses/upl/)",
-          " "
+          "[The Universal Permissive License (UPL), Version 1.0](https://oss.oracle.com/licenses/upl/)"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -49,7 +47,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<h1 id=\"lab-2---load-and-explore-data\">Lab 2 - Load and explore data</h1>\n<p>In this notebook load data from files in OCI Object Storage to tables in ADB-S. You then explore the data to get generally familiar with the contents.\nThe data include spatial and non-spatial data and are used throughout the remainder of this workshop.</p>\n<p><strong>Note:</strong> Links in this notebook open inside the notebook, and some websites do not allow that. To open a link, use Ctrl+click (Cmd+click on macOS), or right-click the link and choose <em>Open Link in New Tab</em>.</p>\n<p><strong>Copyright (c) 2024 Oracle Corporation</strong> <a href=\"https://oss.oracle.com/licenses/upl/\">The Universal Permissive License (UPL), Version 1.0</a></p>\n",
+              "message" : "<h1 id=\"lab-2---load-and-explore-data\">Lab 2 - Load and explore data</h1>\n<p>In this notebook you load data from files in OCI Object Storage to tables in ADB-S. You then explore the data to get generally familiar with the contents.\nThe data include spatial and non-spatial data and are used throughout the remainder of this workshop.</p>\n<p><strong>Note:</strong> Links in this notebook open inside the notebook, and some websites do not allow that. To open a link, use Ctrl+click (Cmd+click on macOS), or right-click the link and choose <em>Open Link in New Tab</em>.</p>\n<p><strong>Copyright (c) 2024 Oracle Corporation</strong> <a href=\"https://oss.oracle.com/licenses/upl/\">The Universal Permissive License (UPL), Version 1.0</a></p>\n",
               "type" : "HTML"
             }
           ],
@@ -68,8 +66,7 @@
         "message" : [
           "%md",
           "",
-          "##### Task 1: Import libraries and configure settings",
-          " "
+          "##### Task 1: Import libraries and configure settings"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -189,8 +186,9 @@
           "Begin by loading the data used in this workshop from files located in OCI Object Storage to Autonomous Database. Spatial AI includes `PARObjStoreSpatialDataset()` to create a `SpatialDataFrame` from common spatial file formats accessed using Object Storage Pre-Authenticated Requests (PARs). ",
           "`SpatialDataFrame` then has a `.write(DBSpatialDataset())` method to persist the spatial data in Autonomous Database, including the creation of spatial indexes.",
           "",
-          "You will work with data for the state of California:",
-          " "
+          "To make sure that the spatial metadata uses the meter-based bounds of Web Mercator (EPSG:3857), you write each spatial table without metadata and index, and then register the metadata and create the spatial index in a separate PL/SQL paragraph.",
+          "",
+          "You will work with data for the state of California:"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -207,7 +205,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<h5 id=\"task-2-load-data-from-object-storage-to-adb\">Task 2: Load data from Object Storage to ADB</h5>\n<p>Begin by loading the data used in this workshop from files located in OCI Object Storage to Autonomous Database. Spatial AI includes <code>PARObjStoreSpatialDataset()</code> to create a <code>SpatialDataFrame</code> from common spatial file formats accessed using Object Storage Pre-Authenticated Requests (PARs).\n<code>SpatialDataFrame</code> then has a <code>.write(DBSpatialDataset())</code> method to persist the spatial data in Autonomous Database, including the creation of spatial indexes.</p>\n<p>You will work with data for the state of California:</p>\n",
+              "message" : "<h5 id=\"task-2-load-data-from-object-storage-to-adb\">Task 2: Load data from Object Storage to ADB</h5>\n<p>Begin by loading the data used in this workshop from files located in OCI Object Storage to Autonomous Database. Spatial AI includes <code>PARObjStoreSpatialDataset()</code> to create a <code>SpatialDataFrame</code> from common spatial file formats accessed using Object Storage Pre-Authenticated Requests (PARs).\n<code>SpatialDataFrame</code> then has a <code>.write(DBSpatialDataset())</code> method to persist the spatial data in Autonomous Database, including the creation of spatial indexes.</p>\n<p>To make sure that the spatial metadata uses the meter-based bounds of Web Mercator (EPSG:3857), you write each spatial table without metadata and index, and then register the metadata and create the spatial index in a separate PL/SQL paragraph.</p>\n<p>You will work with data for the state of California:</p>\n",
               "type" : "HTML"
             }
           ],
@@ -229,10 +227,10 @@
           "# Data sources used in this workshop.",
           "# The links are printed as HTML so that they open in a new browser tab.",
           "sources = [",
-          "    (\"Zip code areas from the US Census\", \"https://catalog.data.gov/dataset/2020-cartographic-boundary-file-shp-2020-zip-code-tabulation-areas-for-united-states-1-500\"),",
+          "    (\"Zip code areas from the US Census\", \"https://catalog.data.gov/dataset/tiger-line-shapefile-2021-nation-u-s-2020-5-digit-zip-code-tabulation-areas-zcta5\"),",
           "    (\"Demographics by zip code from the US Census\", \"https://data.census.gov/\"),",
-          "    (\"EV car registrations by zip code from calmatters.org\", \"https://github.com/CalMatters/ev-zipcode-demographics-data/tree/main\"),",
-          "    (\"EV charging station locations from the US Dept. of Energy\", \"https://afdc.energy.gov/fuels/electricity-locations#/analyze?fuel=ELEC\"),",
+          "    (\"EV car registrations by zip code from calmatters.org\", \"https://github.com/CalMatters/ev-zipcode-demographics-data\"),",
+          "    (\"EV charging station locations from the US Dept. of Energy\", \"https://afdc.energy.gov/fuels/electricity-locations\"),",
           "]",
           "items = \"\".join(f'<li>{text} <a href=\"{url}\" target=\"_blank\">(details)</a></li>' for text, url in sources)",
           "print(f'%html <ul>{items}</ul>')"
@@ -251,7 +249,7 @@
           "taskStatus" : "SUCCESS",
           "status" : "SUCCESS",
           "results" : [ {
-            "message" : "<ul><li>Zip code areas from the US Census <a href=\"https://catalog.data.gov/dataset/2020-cartographic-boundary-file-shp-2020-zip-code-tabulation-areas-for-united-states-1-500\" target=\"_blank\">(details)</a></li><li>Demographics by zip code from the US Census <a href=\"https://data.census.gov/\" target=\"_blank\">(details)</a></li><li>EV car registrations by zip code from calmatters.org <a href=\"https://github.com/CalMatters/ev-zipcode-demographics-data/tree/main\" target=\"_blank\">(details)</a></li><li>EV charging station locations from the US Dept. of Energy <a href=\"https://afdc.energy.gov/fuels/electricity-locations#/analyze?fuel=ELEC\" target=\"_blank\">(details)</a></li></ul>\n",
+            "message" : "<ul><li>Zip code areas from the US Census <a href=\"https://catalog.data.gov/dataset/tiger-line-shapefile-2021-nation-u-s-2020-5-digit-zip-code-tabulation-areas-zcta5\" target=\"_blank\">(details)</a></li><li>Demographics by zip code from the US Census <a href=\"https://data.census.gov/\" target=\"_blank\">(details)</a></li><li>EV car registrations by zip code from calmatters.org <a href=\"https://github.com/CalMatters/ev-zipcode-demographics-data\" target=\"_blank\">(details)</a></li><li>EV charging station locations from the US Dept. of Energy <a href=\"https://afdc.energy.gov/fuels/electricity-locations\" target=\"_blank\">(details)</a></li></ul>\n",
             "type" : "HTML"
           } ],
           "forms" : "[]"
@@ -275,9 +273,8 @@
           "# create SpatialDataFrame from PAR ",
           "sdf = SpatialDataFrame.create(PARObjStoreSpatialDataset(par, driver='GeoJSON'))",
           "",
-          "# write SpatialDataFrame to table",
-          "sdf.write(DBSpatialDataset('CA_ZIPCODES'), if_exists='replace', create_spatial_metadata=True, create_spatial_index=True) ",
-          " "
+          "# write SpatialDataFrame to table (spatial metadata and index are created in the next paragraph)",
+          "sdf.write(DBSpatialDataset('CA_ZIPCODES'), if_exists='replace', create_spatial_metadata=False, create_spatial_index=False) "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -303,14 +300,71 @@
         "col" : 0,
         "sizeX" : 0,
         "width" : 0,
+        "title" : "Register spatial metadata and create spatial index for CA_ZIPCODES",
+        "hasTitle" : true,
+        "message" : [
+          "%script",
+          "",
+          "-- Register the spatial metadata for CA_ZIPCODES with the meter-based bounds of Web Mercator (EPSG:3857)",
+          "-- and create a spatial index. The geometry column name is looked up in the data dictionary.",
+          "DECLARE",
+          "  v_col VARCHAR2(128);",
+          "BEGIN",
+          "  SELECT column_name INTO v_col",
+          "    FROM user_tab_columns",
+          "   WHERE table_name = 'CA_ZIPCODES' AND data_type = 'SDO_GEOMETRY';",
+          "",
+          "  DELETE FROM user_sdo_geom_metadata WHERE table_name = 'CA_ZIPCODES';",
+          "  INSERT INTO user_sdo_geom_metadata (table_name, column_name, diminfo, srid)",
+          "  VALUES ('CA_ZIPCODES', v_col,",
+          "          SDO_DIM_ARRAY(SDO_DIM_ELEMENT('X', -20037508.34, 20037508.34, 0.05),",
+          "                        SDO_DIM_ELEMENT('Y', -20037508.34, 20037508.34, 0.05)),",
+          "          3857);",
+          "  COMMIT;",
+          "",
+          "  -- drop the index if it exists from an earlier run of this paragraph",
+          "  BEGIN",
+          "    EXECUTE IMMEDIATE 'DROP INDEX CA_ZIPCODES_SIDX';",
+          "  EXCEPTION WHEN OTHERS THEN",
+          "    IF SQLCODE != -1418 THEN RAISE; END IF;",
+          "  END;",
+          "",
+          "  EXECUTE IMMEDIATE 'CREATE INDEX CA_ZIPCODES_SIDX ON CA_ZIPCODES (\"' || v_col || '\") '",
+          "                 || 'INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2';",
+          "END;",
+          "/"
+        ],
+        "selectedVisualization" : "html",
+        "visualizationConfig" : null,
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "interpreter" : "script.low",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [ ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
         "title" : "Rename zip code column to intuitive name",
         "hasTitle" : true,
         "message" : [
           "%sql",
           "",
           "alter table CA_ZIPCODES",
-          "rename column ZCTA5CE20 to ZIPCODE",
-          " "
+          "rename column ZCTA5CE20 to ZIPCODE"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -342,10 +396,9 @@
           "%sql",
           "",
           "-- This exercise addresses algorithms that involve relationships between neighboring zipcodes, ",
-          "-- so Catalina Island is not relevent here.",
+          "-- so Catalina Island is not relevant here.",
           "delete from CA_ZIPCODES",
-          "where zipcode = '90704'",
-          " "
+          "where zipcode = '90704'"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -382,12 +435,11 @@
           "# create SpatialDataFrame from PAR ",
           "sdf = SpatialDataFrame.create(PARObjStoreSpatialDataset(par,driver='GeoJSON'))",
           "",
-          "# convert to projected coordiate system",
+          "# convert to projected coordinate system",
           "sdf = sdf.to_crs(\"epsg:3857\")",
           "",
-          "# write SpatialDataFrame to table",
-          "sdf.write(DBSpatialDataset('PUBLIC_CHARGING_STATIONS'), if_exists='replace', create_spatial_metadata=True, create_spatial_index=True) ",
-          " "
+          "# write SpatialDataFrame to table (spatial metadata and index are created in the next paragraph)",
+          "sdf.write(DBSpatialDataset('PUBLIC_CHARGING_STATIONS'), if_exists='replace', create_spatial_metadata=False, create_spatial_index=False) "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -413,15 +465,79 @@
         "col" : 0,
         "sizeX" : 0,
         "width" : 0,
+        "title" : "Register spatial metadata and create point spatial index for PUBLIC_CHARGING_STATIONS",
+        "hasTitle" : true,
+        "message" : [
+          "%script",
+          "",
+          "-- Register the spatial metadata for PUBLIC_CHARGING_STATIONS with the meter-based bounds of Web Mercator (EPSG:3857)",
+          "-- and create a spatial index for point data. The geometry column name is looked up in the data dictionary.",
+          "DECLARE",
+          "  v_col VARCHAR2(128);",
+          "  v_not_points NUMBER;",
+          "BEGIN",
+          "  SELECT column_name INTO v_col",
+          "    FROM user_tab_columns",
+          "   WHERE table_name = 'PUBLIC_CHARGING_STATIONS' AND data_type = 'SDO_GEOMETRY';",
+          "",
+          "  -- make sure the table only contains 2D points (SDO_GTYPE 2001), as required for layer_gtype=POINT",
+          "  EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM PUBLIC_CHARGING_STATIONS t WHERE t.\"' || v_col || '\".SDO_GTYPE <> 2001'",
+          "    INTO v_not_points;",
+          "  IF v_not_points > 0 THEN",
+          "    RAISE_APPLICATION_ERROR(-20001, v_not_points || ' geometries in PUBLIC_CHARGING_STATIONS are not 2D points');",
+          "  END IF;",
+          "",
+          "  DELETE FROM user_sdo_geom_metadata WHERE table_name = 'PUBLIC_CHARGING_STATIONS';",
+          "  INSERT INTO user_sdo_geom_metadata (table_name, column_name, diminfo, srid)",
+          "  VALUES ('PUBLIC_CHARGING_STATIONS', v_col,",
+          "          SDO_DIM_ARRAY(SDO_DIM_ELEMENT('X', -20037508.34, 20037508.34, 0.05),",
+          "                        SDO_DIM_ELEMENT('Y', -20037508.34, 20037508.34, 0.05)),",
+          "          3857);",
+          "  COMMIT;",
+          "",
+          "  -- drop the index if it exists from an earlier run of this paragraph",
+          "  BEGIN",
+          "    EXECUTE IMMEDIATE 'DROP INDEX PUBLIC_CHARGING_STATIONS_SIDX';",
+          "  EXCEPTION WHEN OTHERS THEN",
+          "    IF SQLCODE != -1418 THEN RAISE; END IF;",
+          "  END;",
+          "",
+          "  EXECUTE IMMEDIATE 'CREATE INDEX PUBLIC_CHARGING_STATIONS_SIDX ON PUBLIC_CHARGING_STATIONS (\"' || v_col || '\") '",
+          "                 || 'INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2 PARAMETERS (''layer_gtype=POINT'')';",
+          "END;",
+          "/"
+        ],
+        "selectedVisualization" : "html",
+        "visualizationConfig" : null,
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "interpreter" : "script.low",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [ ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
         "title" : null,
         "hasTitle" : false,
         "message" : [
           "%md",
           "",
-          "",
           "Next you load the EV-demographics data. Although the data is a non-spatial csv file, ",
-          "you will use `PARObjStoreSpatialDataset( )` to access the data and write to a table since the `oml` library does not have a similar method to read from a PAR.",
-          " "
+          "you will use `PARObjStoreSpatialDataset( )` to access the data and write to a table since the `oml` library does not have a similar method to read from a PAR."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -471,8 +587,7 @@
           "# create a Pandas DataFrame from the PARObjStoreSpatialDataset",
           "df = read(psd)",
           "",
-          "",
-          "# perist as table",
+          "# persist as table",
           "oml.create(df, 'ZIPCODE_EV_DEMOGRAPHICS', dbtypes=['VARCHAR2(30)','NUMBER','NUMBER','NUMBER','NUMBER'])"
         ],
         "selectedVisualization" : "raw",
@@ -509,12 +624,10 @@
         "message" : [
           "%md",
           "",
-          "",
           "Proxy data frames reference data stored outside of the native Python data frame object. ",
           "In OML4Py Spatial AI, Spatial Data Frames can reference data stored in Oracle Spatial, Object Storage, or attached storage. ",
           "You loaded data using SpatialDataFrames that were proxies to data in Object Storage.",
-          "Next you create SpatialDataframes and an OML DataFrame that are proxies for the database tables you loaded. ",
-          " "
+          "Next you create SpatialDataframes and an OML DataFrame that are proxies for the database tables you loaded. "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -550,12 +663,9 @@
         "message" : [
           "%md ",
           "",
-          "",
           "##### Task 3: Create proxy data frames and explore data",
           "",
-          "You next create proxy data frames that reference tables with non-spatial EV data (EV_ZIPCODE_DEMOGRAPHICS) and spatial data for zip codes and charging stations (CA_ZCTA, PUBLIC_CHARGING_STATIONS ). ",
-          "",
-          " "
+          "You next create proxy data frames that reference tables with non-spatial EV data (EV_ZIPCODE_DEMOGRAPHICS) and spatial data for zip codes and charging stations (CA_ZCTA, PUBLIC_CHARGING_STATIONS ). "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -604,8 +714,7 @@
           "print('Columns and shape')",
           "print('\\nev_sdf:\\n',ev_df.columns,'\\n',ev_df.shape)",
           "print('\\nzipcodes_sdf:\\n',zipcodes_sdf.columns,'\\n',zipcodes_sdf.shape)",
-          "print('\\ncharging_sta_sdf:\\n',charging_sta_sdf.columns,'\\n',charging_sta_sdf.shape)",
-          " "
+          "print('\\ncharging_sta_sdf:\\n',charging_sta_sdf.columns,'\\n',charging_sta_sdf.shape)"
         ],
         "selectedVisualization" : "raw",
         "visualizationConfig" : null,
@@ -641,8 +750,7 @@
         "message" : [
           "%python",
           "",
-          "z.show(ev_df.head(50)) ",
-          " "
+          "z.show(ev_df.head(50)) "
         ],
         "selectedVisualization" : "table",
         "visualizationConfig" : null,
@@ -678,8 +786,7 @@
         "message" : [
           "%md",
           "",
-          "Observe that the EV data includes zip code, percent of vehicle registrations that were for EVs (EV_perc), median income, percent of population with at least college bachelor's degree, and home value. ",
-          " "
+          "Observe that the EV data includes zip code, percent of vehicle registrations that were for EVs (EV_perc), median income, percent of population with at least college bachelor's degree, and home value. "
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -715,8 +822,7 @@
         "message" : [
           "%python",
           "",
-          "z.show(zipcodes_sdf.head())",
-          " "
+          "z.show(zipcodes_sdf.head())"
         ],
         "selectedVisualization" : "table",
         "visualizationConfig" : null,
@@ -753,8 +859,7 @@
           "%md",
           "",
           "`SpatialDataFrame` includes a `plot()` function to visualize your data on a map. The function supports many parameters for data driven styling, which you will explore later. ",
-          "For the moment, you just plot a map of the zip code geometries.",
-          " "
+          "For the moment, you just plot a map of the zip code geometries."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -791,8 +896,7 @@
           "%python",
           "",
           "_, ax = plt.subplots(1, 1, figsize=(10, 10))",
-          "zipcodes_sdf.plot(ax=ax, alpha=0.5, with_basemap=True, edgecolor='#000000', linewidth=0.25)",
-          " "
+          "zipcodes_sdf.plot(ax=ax, alpha=0.5, with_basemap=True, edgecolor='#000000', linewidth=0.25)"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -830,8 +934,9 @@
           "",
           "Spatial AI provides several spatial analysis methods for `SpatialDataFrame`. When a `SpatialDataFrame` is a proxy to a table, the analysis operations are transparently performed by Oracle Spatial SQL operations. `zipcodes_sdf` is a `SpatialDataFrame` referencing (i.e. is a proxy to) the zip codes table `CA_ZIPCODES`. You next perform a spatial analysis operation, which is actually performed by  the database behind the scenes.  ",
           "",
-          "An example of a spatial analysis method is `within_distance()` which identifies items in a `SpatialDataFrame` that are within a specificed distance of a location or area. In the following paragraph you identify zip codes within 10km of a coordinate location, and the operation is performed by Oracle Spatial.",
-          " "
+          "An example of a spatial analysis method is `within_distance()` which identifies items in a `SpatialDataFrame` that are within a specified distance of a location or area. In the following paragraph you identify zip codes within 10km of a coordinate location, and the operation is performed by Oracle Spatial.",
+          "",
+          "**How the distance is calculated:** The zip code and charging station data are stored in Web Mercator (EPSG:3857), a projected coordinate system measured in meters. In such a system, Oracle Spatial measures distances as straight lines on the map. Web Mercator, however, enlarges everything away from the equator by a factor of 1 / cos(latitude). A distance of 10,000 map meters (\"10km\") is therefore shorter on the ground: 10 km multiplied by the cosine of the latitude. In California, that is about 8.4 km in the south (32.5 degrees north) and about 7.4 km at the Oregon border (42 degrees north). All data in this workshop uses the same coordinate system, so the analysis stays consistent. Just keep in mind that \"10km\" stands for roughly 8 km on the ground."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -848,7 +953,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<p>Spatial AI provides several spatial analysis methods for <code>SpatialDataFrame</code>. When a <code>SpatialDataFrame</code> is a proxy to a table, the analysis operations are transparently performed by Oracle Spatial SQL operations. <code>zipcodes_sdf</code> is a <code>SpatialDataFrame</code> referencing (i.e. is a proxy to) the zip codes table <code>CA_ZIPCODES</code>. You next perform a spatial analysis operation, which is actually performed by  the database behind the scenes.</p>\n<p>An example of a spatial analysis method is <code>within_distance()</code> which identifies items in a <code>SpatialDataFrame</code> that are within a specificed distance of a location or area. In the following paragraph you identify zip codes within 10km of a coordinate location, and the operation is performed by Oracle Spatial.</p>\n",
+              "message" : "<p>Spatial AI provides several spatial analysis methods for <code>SpatialDataFrame</code>. When a <code>SpatialDataFrame</code> is a proxy to a table, the analysis operations are transparently performed by Oracle Spatial SQL operations. <code>zipcodes_sdf</code> is a <code>SpatialDataFrame</code> referencing (i.e. is a proxy to) the zip codes table <code>CA_ZIPCODES</code>. You next perform a spatial analysis operation, which is actually performed by  the database behind the scenes.</p>\n<p>An example of a spatial analysis method is <code>within_distance()</code> which identifies items in a <code>SpatialDataFrame</code> that are within a specified distance of a location or area. In the following paragraph you identify zip codes within 10km of a coordinate location, and the operation is performed by Oracle Spatial.</p>\n<p><strong>How the distance is calculated:</strong> The zip code and charging station data are stored in Web Mercator (EPSG:3857), a projected coordinate system measured in meters. In such a system, Oracle Spatial measures distances as straight lines on the map. Web Mercator, however, enlarges everything away from the equator by a factor of 1 / cos(latitude). A distance of 10,000 map meters (&quot;10km&quot;) is therefore shorter on the ground: 10 km multiplied by the cosine of the latitude. In California, that is about 8.4 km in the south (32.5 degrees north) and about 7.4 km at the Oregon border (42 degrees north). All data in this workshop uses the same coordinate system, so the analysis stays consistent. Just keep in mind that &quot;10km&quot; stands for roughly 8 km on the ground.</p>\n",
               "type" : "HTML"
             }
           ],
@@ -867,10 +972,7 @@
         "message" : [
           "%python",
           "",
-          "print(zipcodes_sdf.within_distance(Point(-13003647, 4019768), distance=10000))",
-          "",
-          "",
-          " "
+          "print(zipcodes_sdf.within_distance(Point(-13003647, 4019768), distance=10000))"
         ],
         "selectedVisualization" : "raw",
         "visualizationConfig" : null,
@@ -906,8 +1008,7 @@
         "message" : [
           "%md",
           "",
-          "Next explore the charging station data.",
-          " "
+          "Next explore the charging station data."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -943,8 +1044,7 @@
         "message" : [
           "%python",
           "",
-          "z.show(charging_sta_sdf.head(50))",
-          " "
+          "z.show(charging_sta_sdf.head(50))"
         ],
         "selectedVisualization" : "table",
         "visualizationConfig" : null,
@@ -981,8 +1081,7 @@
           "%python",
           "",
           "_, ax = plt.subplots(1, 1, figsize=(10, 10))",
-          "charging_sta_sdf.plot(ax=ax, with_basemap=bmap, markersize=4)",
-          " "
+          "charging_sta_sdf.plot(ax=ax, with_basemap=bmap, markersize=4)"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -1018,8 +1117,7 @@
         "message" : [
           "%md",
           "",
-          "Because charging_sta_sdf is a SpatialDataFrame referencing the database table PUBLIC_CHARGING_STATIONS, spatial operations are performed in the database by Oracle Spatial. Next, use the within_distance() method to identifiy charging stations within distance of a zip code..",
-          " "
+          "Because charging_sta_sdf is a SpatialDataFrame referencing the database table PUBLIC_CHARGING_STATIONS, spatial operations are performed in the database by Oracle Spatial. Next, use the within_distance() method to identify charging stations within distance of a zip code."
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
@@ -1036,7 +1134,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<p>Because charging_sta_sdf is a SpatialDataFrame referencing the database table PUBLIC_CHARGING_STATIONS, spatial operations are performed in the database by Oracle Spatial. Next, use the within_distance() method to identifiy charging stations within distance of a zip code..</p>\n",
+              "message" : "<p>Because charging_sta_sdf is a SpatialDataFrame referencing the database table PUBLIC_CHARGING_STATIONS, spatial operations are performed in the database by Oracle Spatial. Next, use the within_distance() method to identify charging stations within distance of a zip code.</p>\n",
               "type" : "HTML"
             }
           ],
@@ -1055,9 +1153,7 @@
         "message" : [
           "%python",
           "",
-          "print(charging_sta_sdf.within_distance(zipcodes_sdf[zipcodes_sdf['ZIPCODE']=='95454'], distance=10000))",
-          "",
-          " "
+          "print(charging_sta_sdf.within_distance(zipcodes_sdf[zipcodes_sdf['ZIPCODE']=='95454'], distance=10000))"
         ],
         "selectedVisualization" : "raw",
         "visualizationConfig" : null,
@@ -1095,8 +1191,7 @@
           "",
           "You have now loaded all the data required for this exercise. In the next lab you will prepare the data for analysis and modeling.",
           "",
-          "##### Please proceed to Lab 3",
-          " "
+          "##### Please proceed to Lab 3"
         ],
         "selectedVisualization" : "html",
         "visualizationConfig" : null,
