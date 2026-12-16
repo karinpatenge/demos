@@ -28,6 +28,8 @@
           "The data include spatial and non-spatial data and are used throughout the remainder of this workshop. ",
           "",
           "",
+          "**Note:** Links in this notebook open inside the notebook, and some websites do not allow that. To open a link, use Ctrl+click (Cmd+click on macOS), or right-click the link and choose *Open Link in New Tab*.",
+          "",
           "**Copyright (c) 2024 Oracle Corporation**",
           "[The Universal Permissive License (UPL), Version 1.0](https://oss.oracle.com/licenses/upl/)",
           " "
@@ -47,7 +49,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<h1 id=\"lab-2---load-and-explore-data\">Lab 2 - Load and explore data</h1>\n<p>In this notebook load data from files in OCI Object Storage to tables in ADB-S. You then explore the data to get generally familiar with the contents.\nThe data include spatial and non-spatial data and are used throughout the remainder of this workshop.</p>\n<p><strong>Copyright (c) 2024 Oracle Corporation</strong> <a href=\"https://oss.oracle.com/licenses/upl/\">The Universal Permissive License (UPL), Version 1.0</a></p>\n",
+              "message" : "<h1 id=\"lab-2---load-and-explore-data\">Lab 2 - Load and explore data</h1>\n<p>In this notebook load data from files in OCI Object Storage to tables in ADB-S. You then explore the data to get generally familiar with the contents.\nThe data include spatial and non-spatial data and are used throughout the remainder of this workshop.</p>\n<p><strong>Note:</strong> Links in this notebook open inside the notebook, and some websites do not allow that. To open a link, use Ctrl+click (Cmd+click on macOS), or right-click the link and choose <em>Open Link in New Tab</em>.</p>\n<p><strong>Copyright (c) 2024 Oracle Corporation</strong> <a href=\"https://oss.oracle.com/licenses/upl/\">The Universal Permissive License (UPL), Version 1.0</a></p>\n",
               "type" : "HTML"
             }
           ],
@@ -188,10 +190,6 @@
           "`SpatialDataFrame` then has a `.write(DBSpatialDataset())` method to persist the spatial data in Autonomous Database, including the creation of spatial indexes.",
           "",
           "You will work with data for the state of California:",
-          "* Zip code areas from the US Census [(details)](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2020.html)",
-          "* Demographics by zip code from the US Census [(details)](https://data.census.gov/)",
-          "* EV car registrations by zip code from calmatters.org [(details)](https://github.com/CalMatters/ev-zipcode-demographics-data/tree/main)",
-          "* EV charging station locations from the US Dept. of Energy [(details)](https://afdc.energy.gov/fuels/electricity-locations#/analyze?fuel=ELEC)",
           " "
         ],
         "selectedVisualization" : "html",
@@ -209,10 +207,53 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<h5 id=\"task-2-load-data-from-object-storage-to-adb\">Task 2: Load data from Object Storage to ADB</h5>\n<p>Begin by loading the data used in this workshop from files located in OCI Object Storage to Autonomous Database. Spatial AI includes <code>PARObjStoreSpatialDataset()</code> to create a <code>SpatialDataFrame</code> from common spatial file formats accessed using Object Storage Pre-Authenticated Requests (PARs).\n<code>SpatialDataFrame</code> then has a <code>.write(DBSpatialDataset())</code> method to persist the spatial data in Autonomous Database, including the creation of spatial indexes.</p>\n<p>You will work with data for the state of California:</p>\n<ul>\n<li>Zip code areas from the US Census <a href=\"https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2020.html\">(details)</a></li>\n<li>Demographics by zip code from the US Census <a href=\"https://data.census.gov/\">(details)</a></li>\n<li>EV car registrations by zip code from calmatters.org <a href=\"https://github.com/CalMatters/ev-zipcode-demographics-data/tree/main\">(details)</a></li>\n<li>EV charging station locations from the US Dept. of Energy <a href=\"https://afdc.energy.gov/fuels/electricity-locations#/analyze?fuel=ELEC\">(details)</a></li>\n</ul>\n",
+              "message" : "<h5 id=\"task-2-load-data-from-object-storage-to-adb\">Task 2: Load data from Object Storage to ADB</h5>\n<p>Begin by loading the data used in this workshop from files located in OCI Object Storage to Autonomous Database. Spatial AI includes <code>PARObjStoreSpatialDataset()</code> to create a <code>SpatialDataFrame</code> from common spatial file formats accessed using Object Storage Pre-Authenticated Requests (PARs).\n<code>SpatialDataFrame</code> then has a <code>.write(DBSpatialDataset())</code> method to persist the spatial data in Autonomous Database, including the creation of spatial indexes.</p>\n<p>You will work with data for the state of California:</p>\n",
               "type" : "HTML"
             }
           ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
+        "title" : null,
+        "hasTitle" : false,
+        "message" : [
+          "%python",
+          "",
+          "# Data sources used in this workshop.",
+          "# The links are printed as HTML so that they open in a new browser tab.",
+          "sources = [",
+          "    (\"Zip code areas from the US Census\", \"https://catalog.data.gov/dataset/2020-cartographic-boundary-file-shp-2020-zip-code-tabulation-areas-for-united-states-1-500\"),",
+          "    (\"Demographics by zip code from the US Census\", \"https://data.census.gov/\"),",
+          "    (\"EV car registrations by zip code from calmatters.org\", \"https://github.com/CalMatters/ev-zipcode-demographics-data/tree/main\"),",
+          "    (\"EV charging station locations from the US Dept. of Energy\", \"https://afdc.energy.gov/fuels/electricity-locations#/analyze?fuel=ELEC\"),",
+          "]",
+          "items = \"\".join(f'<li>{text} <a href=\"{url}\" target=\"_blank\">(details)</a></li>' for text, url in sources)",
+          "print(f'%html <ul>{items}</ul>')"
+        ],
+        "selectedVisualization" : "html",
+        "visualizationConfig" : null,
+        "hideCode" : true,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : true,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "interpreter" : "python.low",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [ {
+            "message" : "<ul><li>Zip code areas from the US Census <a href=\"https://catalog.data.gov/dataset/2020-cartographic-boundary-file-shp-2020-zip-code-tabulation-areas-for-united-states-1-500\" target=\"_blank\">(details)</a></li><li>Demographics by zip code from the US Census <a href=\"https://data.census.gov/\" target=\"_blank\">(details)</a></li><li>EV car registrations by zip code from calmatters.org <a href=\"https://github.com/CalMatters/ev-zipcode-demographics-data/tree/main\" target=\"_blank\">(details)</a></li><li>EV charging station locations from the US Dept. of Energy <a href=\"https://afdc.energy.gov/fuels/electricity-locations#/analyze?fuel=ELEC\" target=\"_blank\">(details)</a></li></ul>\n",
+            "type" : "HTML"
+          } ],
           "forms" : "[]"
         },
         "relations" : [ ],

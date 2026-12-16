@@ -28,6 +28,8 @@
           "You then compare model statistics and observe the benefits of employing spatial algorithms.",
           "To provide a basis for comparing model performance, you will use spatial and non-spatial algorithms based on [ordinary least squares (OLS) regression](https://en.wikipedia.org/wiki/Ordinary_least_squares).",
           "",
+          "**Note:** Links in this notebook open inside the notebook, and some websites do not allow that. To open a link, use Ctrl+click (Cmd+click on macOS), or right-click the link and choose *Open Link in New Tab*.",
+          "",
           "**Copyright (c) 2024 Oracle Corporation**",
           "[The Universal Permissive License (UPL), Version 1.0](https://oss.oracle.com/licenses/upl/)"
         ],
@@ -46,7 +48,7 @@
           "status" : "SUCCESS",
           "results" : [
             {
-              "message" : "<h1 id=\"lab-4---create-predictive-models\">Lab 4 - Create predictive models</h1>\n<p>In this lab you create models for predicting EV adoption using spatial regression algorithms.\nYou then compare model statistics and observe the benefits of employing spatial algorithms.\nTo provide a basis for comparing model performance, you will use spatial and non-spatial algorithms based on <a href=\"https://en.wikipedia.org/wiki/Ordinary_least_squares\">ordinary least squares (OLS) regression</a>.</p>\n<p><strong>Copyright (c) 2024 Oracle Corporation</strong> <a href=\"https://oss.oracle.com/licenses/upl/\">The Universal Permissive License (UPL), Version 1.0</a></p>\n",
+              "message" : "<h1 id=\"lab-4---create-predictive-models\">Lab 4 - Create predictive models</h1>\n<p>In this lab you create models for predicting EV adoption using spatial regression algorithms.\nYou then compare model statistics and observe the benefits of employing spatial algorithms.\nTo provide a basis for comparing model performance, you will use spatial and non-spatial algorithms based on <a href=\"https://en.wikipedia.org/wiki/Ordinary_least_squares\">ordinary least squares (OLS) regression</a>.</p>\n<p><strong>Note:</strong> Links in this notebook open inside the notebook, and some websites do not allow that. To open a link, use Ctrl+click (Cmd+click on macOS), or right-click the link and choose <em>Open Link in New Tab</em>.</p>\n<p><strong>Copyright (c) 2024 Oracle Corporation</strong> <a href=\"https://oss.oracle.com/licenses/upl/\">The Universal Permissive License (UPL), Version 1.0</a></p>\n",
               "type" : "HTML"
             }
           ],
